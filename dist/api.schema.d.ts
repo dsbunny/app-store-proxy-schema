@@ -16,6 +16,16 @@ export declare const GetAppManifestQuerySchema: z.ZodObject<{
     version: z.ZodString;
 }, z.core.$strip>;
 export type GetAppManifestQuery = z.infer<typeof GetAppManifestQuerySchema>;
+export declare const ListAppsQuerySchema: z.ZodObject<{
+    sort_by: z.ZodOptional<z.ZodString>;
+    sort_dir: z.ZodOptional<z.ZodString>;
+    max_results: z.ZodOptional<z.ZodString>;
+    next_token: z.ZodOptional<z.ZodString>;
+    q: z.ZodOptional<z.ZodString>;
+    app_id: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
+    tags: z.ZodOptional<z.ZodCodec<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>, z.ZodArray<z.ZodString>>>;
+}, z.core.$strip>;
+export type ListAppsQuery = z.infer<typeof ListAppsQuerySchema>;
 export declare const GetAppSuggestionsQuerySchema: z.ZodObject<{
     q: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
@@ -153,6 +163,7 @@ export declare const ListAppsResponseSchema: z.ZodObject<{
         name: z.ZodString;
         versions: z.ZodArray<z.ZodString>;
     }, z.core.$strip>>;
+    next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type ListAppsResponse = z.infer<typeof ListAppsResponseSchema>;
 export declare const ListAppVersionsResponseSchema: z.ZodObject<{
@@ -359,6 +370,7 @@ export declare const AppStoreProxyResponseSchema: z.ZodUnion<readonly [z.ZodObje
         name: z.ZodString;
         versions: z.ZodArray<z.ZodString>;
     }, z.core.$strip>>;
+    next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     "@type": z.ZodLiteral<"ListAppVersionsResponse">;
     app_id: z.ZodUUID;

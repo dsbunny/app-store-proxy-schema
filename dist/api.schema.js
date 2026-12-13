@@ -21,6 +21,20 @@ export const TransferIdParamsSchema = z.object({
 export const GetAppManifestQuerySchema = z.object({
     version: AppVersionSchema,
 }).register(dsbunnyRegistry, { id: "AppStoreProxyGetAppManifestQuerySchema", description: "Requested app version" });
+const commaSeparatedStrings = z.codec(z.union([z.string(), z.array(z.string())]), z.array(z.string()), {
+    decode: value => (Array.isArray(value) ? value : [value])
+        .flatMap(item => item.split(',').map(part => part.trim()).filter(Boolean)),
+    encode: value => value,
+});
+export const ListAppsQuerySchema = z.object({
+    sort_by: z.string().optional(),
+    sort_dir: z.string().optional(),
+    max_results: z.string().optional(),
+    next_token: z.string().optional(),
+    q: z.string().optional(),
+    app_id: commaSeparatedStrings.optional(),
+    tags: commaSeparatedStrings.optional(),
+}).register(dsbunnyRegistry, { id: "AppStoreProxyListAppsQuerySchema", description: "List installed apps query" });
 export const GetAppSuggestionsQuerySchema = z.object({
     q: z.string().optional(),
 }).register(dsbunnyRegistry, { id: "AppStoreProxyGetAppSuggestionsQuerySchema", description: "App name suggestion query" });
@@ -82,6 +96,7 @@ export const GetTransferResponseSchema = z.object({
 export const ListAppsResponseSchema = z.object({
     "@type": z.literal("ListAppsResponse"),
     apps: z.array(InstalledAppSchema),
+    next_token: z.string().nullable(),
 }).register(dsbunnyRegistry, { id: "AppStoreProxyListAppsResponseSchema", description: "Installed apps and their versions" });
 export const ListAppVersionsResponseSchema = z.object({
     "@type": z.literal("ListAppVersionsResponse"),
